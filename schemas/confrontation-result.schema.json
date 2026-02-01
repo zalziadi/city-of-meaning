@@ -1,0 +1,192 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cityofmeaning.com/schemas/confrontation-result.schema.json",
+  "title": "ConfrontationResult",
+  "description": "Result of a 64-second group confrontation",
+  "type": "object",
+  "properties": {
+    "confrontation_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique confrontation identifier"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When confrontation completed"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "description": "Actual duration in milliseconds (should be ~64000)"
+    },
+    "dilemma_id": {
+      "type": "string",
+      "description": "Reference to dilemma scenario used"
+    },
+    "groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "meta_group": {
+            "type": "string",
+            "enum": ["SURVIVAL", "IDENTITY", "RELATIONAL", "EXISTENTIAL"],
+            "description": "Meta Group identity"
+          },
+          "members": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 3,
+            "maxItems": 7,
+            "description": "Player IDs in this group"
+          },
+          "vote_history": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "timestamp_ms": {
+                  "type": "integer",
+                  "description": "Milliseconds since confrontation start"
+                },
+                "distribution": {
+                  "type": "object",
+                  "properties": {
+                    "A": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "B": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "abstain": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  },
+                  "required": ["A", "B"]
+                }
+              },
+              "required": ["timestamp_ms", "distribution"]
+            },
+            "description": "Snapshot of vote distribution over time"
+          },
+          "final_position": {
+            "type": "string",
+            "enum": ["A", "B"],
+            "description": "Group's locked position (majority)"
+          },
+          "final_distribution": {
+            "type": "object",
+            "properties": {
+              "A": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "B": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["A", "B"],
+            "description": "Final vote distribution at lock"
+          },
+          "state": {
+            "type": "string",
+            "enum": ["TRIGGERED", "RESISTANT", "INTEGRATED", "AWARE"],
+            "description": "Collective awareness state"
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "oscillation": {
+                "type": "number",
+                "minimum": 0,
+                "description": "Average vote changes per member"
+              },
+              "convergence_speed": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Normalized time to reach majority (0 = instant, 1 = full time)"
+              },
+              "holdout_ratio": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "Proportion of members who didn't vote with majority"
+              },
+              "total_vote_changes": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Total number of vote changes across all members"
+              }
+            },
+            "required": ["oscillation", "convergence_speed", "holdout_ratio", "total_vote_changes"]
+          }
+        },
+        "required": [
+          "meta_group",
+          "members",
+          "vote_history",
+          "final_position",
+          "final_distribution",
+          "state",
+          "metrics"
+        ]
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "The two groups in confrontation"
+    },
+    "player_records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "player_id": {
+            "type": "string"
+          },
+          "group_index": {
+            "type": "integer",
+            "enum": [0, 1],
+            "description": "Which group (0 or 1) player was in"
+          },
+          "final_vote": {
+            "type": "string",
+            "enum": ["A", "B", null],
+            "description": "Player's final individual vote"
+          },
+          "vote_change_count": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "How many times player changed their vote"
+          },
+          "aligned_with_majority": {
+            "type": "boolean",
+            "description": "Whether player's final vote matched group position"
+          }
+        },
+        "required": [
+          "player_id",
+          "group_index",
+          "final_vote",
+          "vote_change_count",
+          "aligned_with_majority"
+        ]
+      },
+      "description": "Individual player records (for pattern analysis)"
+    }
+  },
+  "required": [
+    "confrontation_id",
+    "timestamp",
+    "duration_ms",
+    "dilemma_id",
+    "groups",
+    "player_records"
+  ]
+}

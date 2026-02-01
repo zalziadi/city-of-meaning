@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cityofmeaning.com/schemas/families.schema.json",
+  "title": "AwarenessFamilies",
+  "description": "Definition of the 12 Awareness Families",
+  "type": "object",
+  "properties": {
+    "families": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "CONTROL", "CERTAINTY", "SAFETY", "AUTONOMY",
+              "RECOGNITION", "COMPETENCE", "BELONGING", "CONNECTION",
+              "JUSTICE", "IMPACT", "TRUTH", "MEANING"
+            ]
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          },
+          "meta_group": {
+            "type": "string",
+            "enum": ["SURVIVAL", "IDENTITY", "RELATIONAL", "EXISTENTIAL"]
+          },
+          "core_orientation": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          },
+          "core_awareness_gift": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          },
+          "poisoned_shadow": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          },
+          "decision_bias": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          },
+          "repetition_pattern": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "meta_group",
+          "core_orientation",
+          "core_awareness_gift",
+          "poisoned_shadow",
+          "decision_bias",
+          "repetition_pattern"
+        ]
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "meta_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["SURVIVAL", "IDENTITY", "RELATIONAL", "EXISTENTIAL"]
+          },
+          "name": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          },
+          "families": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "core_question": {
+            "type": "object",
+            "properties": {
+              "ar": { "type": "string" },
+              "en": { "type": "string" }
+            },
+            "required": ["ar", "en"]
+          }
+        },
+        "required": ["id", "name", "families", "core_question"]
+      },
+      "minItems": 4,
+      "maxItems": 4
+    }
+  },
+  "required": ["families", "meta_groups"]
+}

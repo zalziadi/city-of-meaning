@@ -1,0 +1,145 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cityofmeaning.com/schemas/scan-result.schema.json",
+  "title": "ScanResult",
+  "description": "Result of a 60-second individual scan",
+  "type": "object",
+  "properties": {
+    "scan_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Unique scan identifier"
+    },
+    "player_id": {
+      "type": "string",
+      "description": "Player who completed the scan"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When scan was completed"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "description": "Actual duration in milliseconds (should be ~60000)"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "scenario_number": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 6
+          },
+          "scenario_id": {
+            "type": "string",
+            "description": "Reference to scenario used"
+          },
+          "choice": {
+            "type": ["string", "null"],
+            "enum": ["A", "B", null],
+            "description": "Player's choice (null = timeout/no response)"
+          },
+          "response_time_ms": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7500,
+            "description": "Time to respond in milliseconds"
+          }
+        },
+        "required": ["scenario_number", "scenario_id", "choice", "response_time_ms"]
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "result": {
+      "type": "object",
+      "properties": {
+        "primary_family": {
+          "type": "string",
+          "enum": [
+            "CONTROL", "CERTAINTY", "SAFETY", "AUTONOMY",
+            "RECOGNITION", "COMPETENCE", "BELONGING", "CONNECTION",
+            "JUSTICE", "IMPACT", "TRUTH", "MEANING"
+          ],
+          "description": "Dominant awareness family"
+        },
+        "secondary_family": {
+          "type": "string",
+          "enum": [
+            "CONTROL", "CERTAINTY", "SAFETY", "AUTONOMY",
+            "RECOGNITION", "COMPETENCE", "BELONGING", "CONNECTION",
+            "JUSTICE", "IMPACT", "TRUTH", "MEANING"
+          ],
+          "description": "Secondary awareness family"
+        },
+        "shadow_rejection": {
+          "type": "string",
+          "enum": [
+            "CONTROL", "CERTAINTY", "SAFETY", "AUTONOMY",
+            "RECOGNITION", "COMPETENCE", "BELONGING", "CONNECTION",
+            "JUSTICE", "IMPACT", "TRUTH", "MEANING"
+          ],
+          "description": "Family with lowest/most negative weight"
+        },
+        "meta_group": {
+          "type": "string",
+          "enum": ["SURVIVAL", "IDENTITY", "RELATIONAL", "EXISTENTIAL"],
+          "description": "Suggested Meta Group based on primary + secondary"
+        },
+        "state": {
+          "type": "string",
+          "enum": ["SHADOW", "HIGHER"],
+          "description": "Whether pattern manifested as shadow or higher awareness"
+        },
+        "family_weights": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer"
+          },
+          "description": "Raw weight scores for each family"
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "average_response_time_ms": {
+              "type": "number",
+              "description": "Average response time across all decisions"
+            },
+            "no_answer_count": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 6,
+              "description": "Number of timeouts/no responses"
+            },
+            "pattern_consistency": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1,
+              "description": "How consistent choices were with dominant family"
+            }
+          },
+          "required": ["average_response_time_ms", "no_answer_count", "pattern_consistency"]
+        }
+      },
+      "required": [
+        "primary_family",
+        "secondary_family",
+        "meta_group",
+        "state",
+        "family_weights",
+        "metrics"
+      ]
+    }
+  },
+  "required": [
+    "scan_id",
+    "player_id",
+    "timestamp",
+    "duration_ms",
+    "decisions",
+    "result"
+  ]
+}

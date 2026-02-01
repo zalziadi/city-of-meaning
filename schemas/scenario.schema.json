@@ -1,0 +1,170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cityofmeaning.com/schemas/scenario.schema.json",
+  "title": "Scenario",
+  "description": "A decision scenario for the 60-second scan",
+  "type": "object",
+  "properties": {
+    "scenario_id": {
+      "type": "string",
+      "description": "Unique scenario identifier",
+      "pattern": "^SCN_[A-Z0-9]{8}$"
+    },
+    "type": {
+      "type": "string",
+      "enum": ["individual_scan", "group_dilemma"],
+      "description": "Scenario type"
+    },
+    "family_pair": {
+      "type": "object",
+      "description": "For individual_scan: which family pair this tests",
+      "properties": {
+        "family_a": {
+          "type": "string",
+          "enum": [
+            "CONTROL", "CERTAINTY", "SAFETY", "AUTONOMY",
+            "RECOGNITION", "COMPETENCE", "BELONGING", "CONNECTION",
+            "JUSTICE", "IMPACT", "TRUTH", "MEANING"
+          ]
+        },
+        "family_b": {
+          "type": "string",
+          "enum": [
+            "CONTROL", "CERTAINTY", "SAFETY", "AUTONOMY",
+            "RECOGNITION", "COMPETENCE", "BELONGING", "CONNECTION",
+            "JUSTICE", "IMPACT", "TRUTH", "MEANING"
+          ]
+        }
+      },
+      "required": ["family_a", "family_b"]
+    },
+    "group_pair": {
+      "type": "object",
+      "description": "For group_dilemma: which Meta Group pair this targets",
+      "properties": {
+        "group_a": {
+          "type": "string",
+          "enum": ["SURVIVAL", "IDENTITY", "RELATIONAL", "EXISTENTIAL"]
+        },
+        "group_b": {
+          "type": "string",
+          "enum": ["SURVIVAL", "IDENTITY", "RELATIONAL", "EXISTENTIAL"]
+        }
+      },
+      "required": ["group_a", "group_b"]
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "ar": {
+          "type": "object",
+          "properties": {
+            "situation": {
+              "type": "string",
+              "description": "Arabic situation text",
+              "maxLength": 200
+            },
+            "option_a": {
+              "type": "string",
+              "description": "Arabic option A text",
+              "maxLength": 100
+            },
+            "option_b": {
+              "type": "string",
+              "description": "Arabic option B text",
+              "maxLength": 100
+            }
+          },
+          "required": ["situation", "option_a", "option_b"]
+        },
+        "en": {
+          "type": "object",
+          "properties": {
+            "situation": {
+              "type": "string",
+              "description": "English situation text",
+              "maxLength": 200
+            },
+            "option_a": {
+              "type": "string",
+              "description": "English option A text",
+              "maxLength": 100
+            },
+            "option_b": {
+              "type": "string",
+              "description": "English option B text",
+              "maxLength": 100
+            }
+          },
+          "required": ["situation", "option_a", "option_b"]
+        }
+      },
+      "required": ["ar"]
+    },
+    "scoring": {
+      "type": "object",
+      "description": "How responses map to family weights",
+      "properties": {
+        "option_a": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 2
+          },
+          "description": "Family weight changes for Option A"
+        },
+        "option_b": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 2
+          },
+          "description": "Family weight changes for Option B"
+        }
+      },
+      "required": ["option_a", "option_b"]
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "created_by": {
+          "type": "string",
+          "description": "Author/source identifier"
+        },
+        "reviewed": {
+          "type": "boolean",
+          "description": "Has been reviewed by cultural/psychological expert"
+        },
+        "reviewed_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Is available for use"
+        },
+        "regions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Regions where this scenario is appropriate"
+        }
+      },
+      "required": ["created_at", "reviewed", "active"]
+    }
+  },
+  "required": [
+    "scenario_id",
+    "type",
+    "content",
+    "scoring",
+    "metadata"
+  ]
+}
