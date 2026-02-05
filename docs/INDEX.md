@@ -18,6 +18,7 @@
 | 06 | [Progression System](./mechanics/05-PROGRESSION-SYSTEM.md) | Anti-gamification progression design |
 | 07 | [Safety Constraints](./ethics/06-SAFETY-CONSTRAINTS.md) | Ethical and psychological safety |
 | 08 | [Scalability](./architecture/07-SCALABILITY.md) | Arabic to global expansion plan |
+| 09 | [Mosakhar Platform](./architecture/08-MOSAKHAR-PLATFORM.md) | مسخر — Platform architecture & UX strategy |
 
 ---
 
@@ -29,7 +30,8 @@ docs/
 ├── architecture/
 │   ├── 00-VISION.md                  ← Start here
 │   ├── 01-SYSTEM-ARCHITECTURE.md
-│   └── 07-SCALABILITY.md
+│   ├── 07-SCALABILITY.md
+│   └── 08-MOSAKHAR-PLATFORM.md
 ├── families/
 │   └── 01-THE-12-FAMILIES.md
 ├── groups/
@@ -63,6 +65,10 @@ schemas/
 1. 60-Second Scan (03-MEANING-PLAY-60-SECONDS.md)
 2. 64-Second Confrontation (04-GROUP-CONFRONTATION-64-SECONDS.md)
 3. Progression System (05-PROGRESSION-SYSTEM.md)
+
+### For Platform Setup (Livable)
+1. Mosakhar Platform (08-MOSAKHAR-PLATFORM.md)
+2. System Architecture (01-SYSTEM-ARCHITECTURE.md)
 
 ### For Technical Implementation
 1. System Architecture (01-SYSTEM-ARCHITECTURE.md)
